@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrafficScout</title>
+  <style>
+    /* ===== COLOR SCHEME: TEAL/CYAN BRANDING ===== */
+    :root {
+      --primary-gradient: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+      --secondary accent: #14b8a6;
+      --background: #f0fdfa;
+      --card: #ffffff;
+      --vine-dark: #0f172a;
+      --vine-muted: #64748b;
+      --success: #10b981;
+      --border: #cbd5e1;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--background);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    
+    /* ===== HEADER/HERO ===== */
+    .header {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      margin-bottom: 30px;
+    }
+    
+    .header h1 {
+      font-size: 2.5rem;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    
+    .header p {
+      color: var(--vine-muted);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    
+    /* ===== MAIN CONTENT ===== */
+    .app-card {
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      padding: 40px 30px;
+      margin-bottom: 25px;
+    }
+    
+    /* ===== NICHE INPUT SECTION ===== */
+    .input-section {
+      background: #fafaff;
+      border-radius: 16px;
+      padding: 30px;
+      border: 2px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    
+    .input-section:hover {
+      border-color: #a5f3fc;
+    }
+    
+    .input-section:focus-within {
+      border-color: #0891b2;
+    }
+    
+    .input-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .niche-input {
+      flex: 1;
+      min-width: 280px;
+      padding: 14px 20px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      outline: none;
+      background: white;
+    }
+    
+    .niche-input::placeholder {
+      color: #94a3b8;
+      font-style: italic;
+    }
+    
+    .niche-input:focus {
+      border-color: #0891b2;
+      box-shadow: 0 0 0 4px rgba(8, 145, 178, 0.1);
+    }
+    
+    .analyze-btn {
+      padding: 14px 32px;
+      background: var(--primary-gradient);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    
+    .analyze-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(8, 145, 178, 0.3);
+    }
+    
+    .analyze-btn:active {
+      transform: translateY(0);
+    }
+    
+    .analyze-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    
+    /* ===== RESULTS SECTION ===== */
+    .results-section {
+      display: none;
+      margin-top: 30px;
+    }
+    
+    .results-section.active {
+      display: block;
+      animation: fadeInUp 0.5s ease forwards;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* ===== BUYER SCORE CARD ===== */
+    .score-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .score-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary-gradient);
+    }
+    
+    .score-value {
+      font-size: 3.5rem;
+      font-weight: 900;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    
+    .score-label {
+      color: var(--vine-muted);
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    
+    .score-description {
+      color: var(--vine-muted);
+      margin-top: 8px;
+      font-size: 0.875rem;
+    }
+    
+    /* ===== INTENT BREAKDOWN ===== */
+    .intent-section {
+      background: #fafaff;
+      border-radius: 16px;
+      padding: 25px;
+      margin-top: 25px;
+    }
+    
+    .intent-section h3 {
+      color: var(--vine-dark);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .intent-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    
+    .intent-chip {
+      background: white;
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      border: 2px solid var(--border);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    
+    .intent-chip:hover {
+      border-color: #0891b2;
+      transform: translateY(-2px);
+    }
+    
+    .intent-chip.ch-transactional { border-color: #ef4444; }
+    .intent-chip.ch-commercial { border-color: #f97316; }
+    .intent-chip.ch-informational { border-color: #8b5cf6; }
+    .intent-chip.ch-navigational { border-color: #06b6d4; }
+    
+    .intent-chip .label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--vine-muted);
+    }
+    
+    .intent-chip .percentage {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: block;
+      margin-top: 4px;
+    }
+    
+    /* ===== TRAFFIC SOURCES ===== */
+    .sources-section {
+      margin-top: 30px;
+    }
+    
+    .sources-section h3 {
+      color: var(--vine-dark);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .source-empty {
+      text-align: center;
+      color: var(--vine-muted);
+      padding: 20px;
+      font-size: 0.875rem;
+    }
+    
+    .source-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      transition: all 0.2s ease;
+    }
+    
+    .source-card:hover {
+      border-color: #0891b2;
+      transform: translateX(4px);
+    }
+    
+    .source-info {
+      flex: 1;
+    }
+    
+    .source-name {
+      font-weight: 600;
+      color: var(--vine-dark);
+      font-size: 0.9375rem;
+      margin-bottom: 4px;
+    }
+    
+    .source-stats {
+      color: var(--vine-muted);
+      font-size: 0.75rem;
+    }
+    
+    .source-bar {
+      width: 80px;
+      height: 6px;
+      background: #f1f5f9;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    
+    .source-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.8s ease;
+    }
+    
+    /* ===== SAVE/SHARE BUTTON ===== */
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: #f0fdfa;
+      color: #0891b2;
+      border: 2px solid #0891b2;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.2s ease;
+    }
+    
+    .share-btn:hover {
+      background: #0891b2;
+      color: white;
+    }
+    
+    .share-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .share-btn .check-icon {
+      display: none;
+      width: 16px;
+      height: 16px;
+    }
+    
+    .share-btn.success .check-icon {
+      display: block;
+    }
+    
+    .share-btn.success {
+      background: #0f172a;
+      color: #10b981;
+    }
+    
+    .share-btn.success:after {
+      content: ' Copied!';
+    }
+    
+    /* ===== FOOTER/CREDITS ===== */
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: var(--vine-muted);
+      font-size: 0.75rem;
+    }
+    
+    .footer a {
+      color: #0891b2;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      .container { padding: 10px; }
+      
+      .header h1 { font-size: 2rem; }
+      
+      .input-section { padding: 20px; }
+      
+      .input-group { flex-direction: column; }
+      
+      .niche-input { min-width: 100%; }
+      
+      .analyze-btn { width: 100%; margin-top: 8px; }
+      
+      .intent-grid { grid-template-columns: repeat(2, 1fr); }
+      
+      .source-card { flex-direction: column; gap: 12px; align-items: flex-start; }
+      
+      .source-bar { margin-top: 8px; }
+      
+      .share-btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>TrafficScout</h1>
+      <p>Find targeted traffic without SEO or ads</p>
+    </div>
+    
+    <!-- Analysis Form -->
+    <div class="input-section" id="inputSection">
+      <div class="input-group">
+        <input 
+          type="text" 
+          class="niche-input" 
+          id="nicheInput" 
+          placeholder="Type your niche (e.g., 'home espresso enthusiasts')"
+          disabled>
+        <button class="analyze-btn" id="analyzeBtn" disabled>Analyze Niche</button>
+      </div>
+    </div>
+    
+    <!-- Results -->
+    <div class="results-section" id="resultsSection">
+      <div class="app-card">
+        <!-- Score Card -->
+        <div class="score-card">
+          <div class="score-value" id="scoreValue">0</div>
+          <div class="score-label">Buyer Readiness</div>
+          <div class="score-description" id="scoreDescription">out of 100</div>
+        </div>
+        
+        <!-- Intent Breakdown -->
+        <div class="intent-section">
+          <h3>Traffic Intent Breakdown</h3>
+          <div class="intent-grid">
+            <div class="intent-chip ch-transactional">
+              <span class="label">Transactional</span>
+              <span class="percentage" id="perc-T">0%</span>
+            </div>
+            <div class="intent-chip ch-commercial">
+              <span class="label">Commercial</span>
+              <span class="percentage" id="perc-C">0%</span>
+            </div>
+            <div class="intent-chip ch-informational">
+              <span class="label">Informational</span>
+              <span class="percentage" id="perc-I">0%</span>
+            </div>
+            <div class="intent-chip ch-navigational">
+              <span class="label">Navigational</span>
+              <span class="percentage" id="perc-N">0%</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Traffic Sources -->
+        <div class="sources-section">
+          <h3>Top Traffic Sources</h3>
+          <ul class="source-list" id="sourceList">
+            <li class="source-empty">Enter a niche above to see traffic insights</li>
+          </ul>
+        </div>
+        
+        <!-- Save/Share Button -->
+        <button class="share-btn" id="shareBtn" disabled>
+          <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+          Share Results
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== MOCK DATA (6 Niches) =====
+    const nicheData = {
+      'home espresso': {
+        score: 78,
+        intent: { T: 60, C: 25, I: 10, N: 5 },
+        sources: [
+          { name: 'r/homeespresso', stats: '49 conversations · 6 buyers', percent: 60 },
+          { name: 'CoffeeForums.net', stats: '23 conversations · 3 buyers', percent: 23 },
+          { name: 'Facebook Group: Espresso Lovers', stats: '35 conversations · 5 buyers', percent: 35 }
+        ]
+      },
+      'affiliate marketing': {
+        score: 65,
+        intent: { T: 40, C: 35, I: 20, N: 5 },
+        sources: [
+          { name: 'Warrior Forum', stats: '38 conversations · 4 buyers', percent: 40 },
+          { name: 'Reddit /r/affiliatemarketing', stats: '28 conversations · 3 buyers', percent: 38 },
+          { name: 'AffiliateFix', stats: '15 conversations · 2 buyers', percent: 22 }
+        ]
+      },
+      'personal finance': {
+        score: 82,
+        intent: { T: 70, C: 15, I: 10, N: 5 },
+        sources: [
+          { name: 'Reddit /r/personalfinance', stats: '67 conversations · 8 buyers', percent: 70 },
+          { name: 'Reddit /r/investing', stats: '45 conversations · 6 buyers', percent: 15 },
+          { name: 'Bogleheads Forum', stats: '23 conversations · 3 buyers', percent: 10 }
+        ]
+      },
+      'fitness': {
+        score: 58,
+        intent: { T: 30, C: 40, I: 20, N: 10 },
+        sources: [
+          { name: 'r/fitness', stats: '89 conversations · 5 buyers', percent: 30 },
+          { name: 'Bodybuilding.com', stats: '34 conversations · 4 buyers', percent: 40 },
+          { name: 'Reddit /r/loseit', stats: '56 conversations · 6 buyers', percent: 22 }
+        ]
+      },
+      'web design': {
+        score: 45,
+        intent: { T: 20, C: 30, I: 40, N: 10 },
+        sources: [
+          { name: 'Reddit /r/webdesign', stats: '28 conversations · 2 buyers', percent: 20 },
+          { name: 'SitePoint Forums', stats: '15 conversations · 1 buyer', percent: 30 },
+          { name: 'Twitter #WebDesign', stats: '42 conversations · 2 buyers', percent: 45 }
+        ]
+      },
+      // NEW Niches Added:
+      'online business': {
+        score: 72,
+        intent: { T: 55, C: 25, I: 15, N: 5 },
+        sources: [
+          { name: 'Reddit /r/Entrepreneur', stats: '67 conversations · 7 buyers', percent: 55 },
+          { name: 'Warrior Forum', stats: '45 conversations · 5 buyers', percent: 35 },
+          { name: 'IndieHackers', stats: '38 conversations · 4 buyers', percent: 25 }
+        ]
+      },
+      'dropshipping': {
+        score: 68,
+        intent: { T: 45, C: 30, I: 20, N: 5 },
+        sources: [
+          { name: 'Reddit /r/dropship', stats: '89 conversations · 10 buyers', percent: 45 },
+          { name: 'Shopify Forums', stats: '34 conversations · 4 buyers', percent: 30 },
+          { name: 'Ecommerce Facebook Groups', stats: '56 conversations · 6 buyers', percent: 20 }
+        ]
+      },
+      'marketing coaching': {
+        score: 75,
+        intent: { T: 65, C: 20, I: 10, N: 5 },
+        sources: [
+          { name: 'LinkedIn Groups', stats: '52 conversations · 6 buyers', percent: 65 },
+          { name: 'Marketing Forum', stats: '38 conversations · 4 buyers', percent: 30 },
+          { name: 'Twitter #Marketing', stats: '67 conversations · 7 buyers', percent: 20 }
+        ]
+      }
+    };
+    
+    // ===== DOM ELEMENTS =====
+    const nicheInput = document.getElementById('nicheInput');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const inputSection = document.getElementById('inputSection');
+    const resultsSection = document.getElementById('resultsSection');
+    const scoreValue = document.getElementById('scoreValue');
+    const scoreDescription = document.getElementById('scoreDescription');
+    const percT = document.getElementById('perc-T');
+    const percC = document.getElementById('perc-C');
+    const percI = document.getElementById('perc-I');
+    const percN = document.getElementById('perc-N');
+    const sourceList = document.getElementById('sourceList');
+    const shareBtn = document.getElementById('shareBtn');
+    
+    const analyzeBtnText = analyzeBtn.textContent;
+    
+    // ===== SHARE STATE =====
+    let lastAnalysisData = null;
+    
+    // ===== ANALYZE FUNCTION =====
+    function analyzeNiche() {
+      const niche = nicheInput.value.trim().toLowerCase();
+      
+      // Show loading state
+      analyzeBtn.disabled = true;
+      analyzeBtn.textContent = 'Analyzing...';
+      inputSection.style.opacity = '0.7';
+      
+      // Simulate API call
+      setTimeout(() => {
+        // Find matching data or default
+        let data = null;
+        for (const [key, value] of Object.entries(nicheData)) {
+          if (niche.includes(key) || key.includes(niche)) {
+            data = value;
+            break;
+          }
+        }
+        
+        // Default if no match
+        if (!data) {
+          data = nicheData['home espresso'];
+        }
+        
+        // Store for sharing
+        lastAnalysisData = data;
+        
+        // Update UI
+        updateUI(data);
+        
+        // Show results
+        resultsSection.classList.add('active');
+        inputSection.style.opacity = '1';
+        
+        // Enable share button
+        shareBtn.disabled = false;
+        
+        // Reset button
+        analyzeBtn.disabled = false;
+        analyzeBtn.textContent = analyzeBtnText;
+      }, 1400);
+    }
+    
+    // ===== UPDATE UI =====
+    function updateUI(data) {
+      // Score
+      scoreValue.textContent = data.score;
+      
+      // Description based on score
+      if (data.score >= 80) {
+        scoreDescription.textContent = 'Excellent - High buyer intent detected';
+      } else if (data.score >= 60) {
+        scoreDescription.textContent = 'Strong - Good conversion potential';
+      } else if (data.score >= 40) {
+        scoreDescription.textContent = 'Moderate - Some buyer interest present';
+      } else {
+        scoreDescription.textContent = 'Lower - Focus on awareness building';
+      }
+      
+      // Intent percentages
+      percT.textContent = `${data.intent.T}%`;
+      percC.textContent = `${data.intent.C}%`;
+      percI.textContent = `${data.intent.I}%`;
+      percN.textContent = `${data.intent.N}%`;
+      
+      // Intent chip colors
+      const intentChips = document.querySelectorAll('.intent-chip');
+      intentChips.forEach((chip, i) => {
+        chip.classList.remove('ch-transactional', 'ch-commercial', 'ch-informational', 'ch-navigational');
+        switch(i) {
+          case 0: chip.classList.add('ch-transactional'); break;
+          case 1: chip.classList.add('ch-commercial'); break;
+          case 2: chip.classList.add('ch-informational'); break;
+          case 3: chip.classList.add('ch-navigational'); break;
+        }
+      });
+      
+      // Source bars
+      sourceList.innerHTML = data.sources.map(src => `
+        <li class="source-card">
+          <div class="source-info">
+            <span class="source-name">${src.name}</span>
+            <span class="source-stats">${src.stats}</span>
+          </div>
+          <div class="source-bar">
+            <div class="source-bar-fill" style="width: ${src.percent}%; background: var(--primary-gradient);"></div>
+          </div>
+        </li>
+      `).join('');
+    }
+    
+    // ===== SHARE/SAVE FUNCTION =====
+    function shareResults() {
+      if (!lastAnalysisData) return;
+      
+      // Format the share text
+      const shareText = `TrafficScout Analysis Results\n\nNiche: ${nicheInput.value || 'Not specified'}\n\n`;
+      
+      // Add score
+      shareText += `Buyer Readiness Score: ${lastAnalysisData.score}/100\n`;
+      shareText += `Description: ${scoreDescription.textContent}\n\n`;
+      
+      // Add intent breakdown
+      shareText += `Traffic Intent Breakdown:\n`;
+      shareText += `• Transactional: ${percT.textContent}\n`;
+      shareText += `• Commercial: ${percC.textContent}\n`;
+      shareText += `• Informational: ${percI.textContent}\n`;
+      shareText += `• Navigational: ${percN.textContent}\n\n`;
+      
+      // Add top sources
+      shareText += `Top Traffic Sources:\n`;
+      lastAnalysisData.sources.forEach(src => {
+        shareText += `• ${src.name}: ${src.stats}\n`;
+      });
+      
+      // Copy to clipboard
+      navigator.clipboard.writeText(shareText).then(() => {
+        // Show success state
+        shareBtn.classList.add('success');
+        shareBtn.innerHTML = `
+          <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+          Share Results
+        `;
+        shareBtn.disabled = false;
+        
+        // Auto-hide after 2 seconds
+        setTimeout(() => {
+          shareBtn.classList.remove('success');
+          shareBtn.innerHTML = `
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+            Share Results
+          `;
+        }, 2000);
+      }).catch(() => {
+        alert('Could not copy to clipboard. Please try again.');
+      });
+    }
+    
+    // ===== EVENT LISTENERS =====
+    analyzeBtn.addEventListener('click', analyzeNiche);
+    
+    shareBtn.addEventListener('click', shareResults);
+    
+    nicheInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        analyzeNiche();
+      }
+    });
+    
+    // Focus input on load
+    window.addEventListener('load', () => {
+      nicheInput.focus();
+    });
+  </script>
+  
+  <!-- Footer -->
+  <div class="footer">
+    <span>TrafficScout Demo · Type a niche and click Analyze</span>
+  </div>
+</body>
+</html>
+    
+  </body>
+  
+</html>
